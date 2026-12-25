@@ -6,6 +6,11 @@ function closeWindows() {
   windows.forEach(win => win.hidden = true);
 }
 
+function closeAndReturn() {
+  closeWindows();
+  if (lastOpener) lastOpener.focus();
+}
+
 openers.forEach(button => {
   button.addEventListener('click', () => {
     closeWindows();
@@ -15,11 +20,6 @@ openers.forEach(button => {
     win.querySelector('.close-btn').focus();
   });
 });
-
-function closeAndReturn() {
-  closeWindows();
-  if (lastOpener) lastOpener.focus();
-}
 
 document.querySelectorAll('.close-btn').forEach(button => {
   button.addEventListener('click', closeAndReturn);

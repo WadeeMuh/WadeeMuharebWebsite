@@ -23,6 +23,7 @@
         <button data-window="homelab"><i class="fa-solid fa-server"></i> Homelab</button>
         <a href="assets/resume.pdf" target="_blank"><i class="fa-solid fa-file-pdf"></i> Resume.pdf</a>
       </nav>
+
       <!-- Info Card -->
       <section class="info-card">
         <h1>Wadee' Muhareb</h1>
@@ -47,13 +48,55 @@
           </a>
         </div>
       </section>
-            <!-- Windows -->
+
+      <!-- Windows -->
       <section class="window" id="projects" hidden>
         <div class="window-bar">
           <h2>Projects</h2>
           <button class="close-btn" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
         </div>
-        <p>Coming soon.</p>
+
+        <!-- Filters -->
+        <div class="filters">
+          <button data-filter="all" class="active">All</button>
+          <button data-filter="systems">Systems</button>
+          <button data-filter="web">AI &amp; Web</button>
+          <button data-filter="games">Games</button>
+        </div>
+
+        <!-- Project Cards -->
+        <article class="card" data-category="systems">
+          <h3><a target="_blank" href="https://github.com/WadeeMuh/linux-homelab">Linux Homelab</a></h3>
+          <p>Headless Ubuntu Server running Docker Compose services behind UFW and Tailscale.</p>
+        </article>
+        <article class="card" data-category="web">
+          <h3><a target="_blank" href="https://github.com/WadeeMuh/Cognia">Cognia</a></h3>
+          <p>Study RPG that turns class notes into quiz battles using a local Ollama model.</p>
+        </article>
+        <article class="card" data-category="web">
+          <h3><a target="_blank" href="https://github.com/WadeeMuh/CamRPS">CamRPS</a></h3>
+          <p>Webcam rock-paper-scissors running in the browser with TensorFlow.js.</p>
+        </article>
+        <article class="card" data-category="web">
+          <h3>Wall St. Scout</h3>
+          <p>I built the frontend and Plotly charts for this stock dashboard.</p>
+        </article>
+        <article class="card" data-category="web">
+          <h3><a target="_blank" href="https://github.com/WadeeMuh/SafePace-Healing-Hub">SafePace Healing Hub</a></h3>
+          <p>Therapy website for children in Palestine and Sudan, built with a team.</p>
+        </article>
+        <article class="card" data-category="games">
+          <h3><a target="_blank" href="https://github.com/WadeeMuh/DiscountsAndDragons">Discounts &amp; Dragons</a></h3>
+          <p>2D Godot game made for the SkillsUSA Ohio 2025 competition.</p>
+        </article>
+        <article class="card" data-category="games">
+          <h3><a target="_blank" href="https://github.com/WadeeMuh/Psybot">Psybot</a></h3>
+          <p>Made for the BYOG 2025 game jam.</p>
+        </article>
+        <article class="card" data-category="games">
+          <h3><a target="_blank" href="https://github.com/WadeeMuh/AcrossTime">Across Time</a></h3>
+          <p>Made for Beginner's Jam Summer 2025.</p>
+        </article>
       </section>
 
       <section class="window" id="career" hidden>
@@ -75,5 +118,6 @@
   </div>
   <script src="js/clock.js"></script>
   <script src="js/windows.js"></script>
+  <script src="js/projects.js"></script>
 </body>
 </html>
