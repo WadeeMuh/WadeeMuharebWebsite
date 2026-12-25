@@ -587,3 +587,137 @@ html:not(.reader) button {
       inset 0 0 18px rgba(0, 0, 0, .6);
   }
 }
+
+/* Stacked Windows */
+
+@media (min-width: 601px) {
+  html:not(.reader) .window {
+    top: calc(2em + var(--offset, 0px));
+    right: calc(2em + var(--offset, 0px));
+    max-height: calc(100% - 4em - var(--offset, 0px));
+  }
+}
+
+/* Text & Taskbar Sizes */
+
+/* Monospace defaults to 13px in most browsers, so set it directly */
+body {
+  font-size: 16px;
+}
+
+button,
+input {
+  font-size: 1rem;
+}
+
+.icons button,
+.icons a,
+html:not(.reader) .icons button {
+  font-size: 15px;
+}
+
+.icons i {
+  font-size: 2.8em;
+}
+
+.top-bar {
+  font-size: 16px;
+}
+
+@media (min-width: 601px) {
+  html:not(.reader) .top-bar {
+    display: flex;
+    box-sizing: border-box;
+    min-height: 48px;
+  }
+}
+
+.reader-btn {
+  font-size: 15px;
+  padding: .35em .8em;
+}
+
+/* Reader View Background */
+
+/* A fixed layer keeps the clouds from stretching down a long page */
+.reader body {
+  background-image: none;
+}
+
+.reader body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("../assets/wallpaper/clouds.png") center / cover no-repeat;
+  image-rendering: pixelated;
+}
+
+/* Phone Reader View */
+
+.phone-note {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .reader body,
+  .reader button {
+    font-family: monospace;
+  }
+
+  .phone-note {
+    display: block;
+    text-shadow: 1px 1px 2px rgb(22, 27, 59);
+  }
+
+  .reader-btn {
+    display: none;
+  }
+}
+
+
+/* Keeps padding and borders inside the width */
+.reader .info-card,
+.reader .window {
+  box-sizing: border-box;
+}
+
+/* Badges */
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1em;
+  margin-bottom: 1em;
+}
+
+.badges img {
+  display: block;
+  width: 8em;
+  background-color: white;
+}
+
+/* Resume Window */
+
+#resume {
+  width: min(50em, 90vw);
+}
+
+.resume-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5em;
+  padding: .8em 1em;
+}
+
+.resume-actions a {
+  color: white;
+}
+
+.resume-frame {
+  display: block;
+  width: 100%;
+  height: 65vh;
+  border: none;
+  background-color: white;
+}

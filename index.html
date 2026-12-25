@@ -19,6 +19,8 @@
     </header>
 
     <main>
+      <p class="phone-note">Visit on a computer for the full WadeeOS.</p>
+
       <!-- Desktop Icons -->
       <nav class="icons">
         <button data-window="projects"><i class="fa-solid fa-folder"></i> Projects</button>
@@ -26,7 +28,7 @@
         <button data-window="homelab"><i class="fa-solid fa-server"></i> Homelab</button>
         <button data-window="terminal"><i class="fa-solid fa-terminal"></i> Terminal</button>
         <button data-window="camrps"><i class="fa-solid fa-gamepad"></i> CamRPS</button>
-        <a href="assets/Wadee_Resume.pdf" target="_blank"><i class="fa-solid fa-file-pdf"></i> Resume.pdf</a>
+        <button data-window="resume"><i class="fa-solid fa-file-pdf"></i> Resume.pdf</button>
       </nav>
 
       <!-- Info Card -->
@@ -204,6 +206,15 @@
           <span class="date">Sep 2023 – May 2024</span>
           <p>Fixed hardware, software and network issues for staff and students.</p>
 
+          <h3>Certificates</h3>
+          <h4>Data Analytics Track, Global Career Accelerator</h4>
+          <span class="date">Aug 2026 – Dec 2026</span>
+          <p>Wrote SQL queries on a multi-table Intel dataset and built Python visualizations for a Grammy Awards case study.</p>
+          <div class="badges">
+            <a target="_blank" href="assets/certs/querying-data.png"><img src="assets/certs/querying-data.png" alt="Querying Data badge, SQL with Intel"></a>
+            <a target="_blank" href="assets/certs/python-data.png"><img src="assets/certs/python-data.png" alt="Python &amp; Data badge, with the Grammy Awards"></a>
+          </div>
+
           <h3>Leadership</h3>
           <h4>Secretary, Arab Student Association</h4>
           <span class="date">May 2026 – Present</span>
@@ -260,6 +271,18 @@
         </div>
         <p class="game-phone">CamRPS only works on a desktop for now.</p>
         <iframe class="game-frame" title="CamRPS game" allow="camera" hidden></iframe>
+      </section>
+
+      <section class="window" id="resume" hidden>
+        <div class="window-bar">
+          <h2>Resume.pdf</h2>
+          <button class="close-btn" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="resume-actions">
+          <a href="assets/Wadee_Resume.pdf" download><i class="fa-solid fa-download"></i> Download</a>
+          <a href="assets/Wadee_Resume.pdf" target="_blank"><i class="fa-solid fa-up-right-from-square"></i> Open in new tab</a>
+        </div>
+        <iframe class="resume-frame" src="assets/Wadee_Resume.pdf" title="Resume preview" loading="lazy"></iframe>
       </section>
     </main>
   </div>
