@@ -553,7 +553,7 @@ html:not(.reader) button {
 
   /* Extra room so the rounded corners don't cover the taskbar */
   html:not(.reader) .top-bar {
-    padding: .6em 2.5em;
+    padding: .6em 4.5em;
   }
 
   /* Scanlines */
@@ -567,24 +567,23 @@ html:not(.reader) button {
       to bottom,
       transparent 0,
       transparent 2px,
-      rgba(0, 0, 0, .16) 2px,
-      rgba(0, 0, 0, .16) 4px
+      rgba(0, 0, 0, .09) 2px,
+      rgba(0, 0, 0, .09) 4px
     );
   }
 
   /* Curved glass and bezel */
+  /* The SVG stretches to the window, so every edge bows like a tube screen */
   html:not(.reader) body::after {
     content: "";
     position: fixed;
-    inset: 12px;
+    inset: 0;
     z-index: 1001;
     pointer-events: none;
-    border-radius: 3% / 5%;
-    box-shadow:
-      0 0 0 3px rgb(55, 58, 66),
-      0 0 0 100vmax rgb(12, 12, 14),
-      inset 0 0 90px rgba(0, 0, 0, .55),
-      inset 0 0 18px rgba(0, 0, 0, .6);
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cpath d='M34 18 Q500 -4 966 18 Q990 20 992 50 Q1006 500 992 950 Q990 980 966 982 Q500 1004 34 982 Q10 980 8 950 Q-6 500 8 50 Q10 20 34 18Z' fill='none' stroke='%23000' stroke-width='60' stroke-opacity='0.12' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M34 18 Q500 -4 966 18 Q990 20 992 50 Q1006 500 992 950 Q990 980 966 982 Q500 1004 34 982 Q10 980 8 950 Q-6 500 8 50 Q10 20 34 18Z' fill='none' stroke='%23000' stroke-width='30' stroke-opacity='0.2' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M34 18 Q500 -4 966 18 Q990 20 992 50 Q1006 500 992 950 Q990 980 966 982 Q500 1004 34 982 Q10 980 8 950 Q-6 500 8 50 Q10 20 34 18Z' fill='none' stroke='%23000' stroke-width='12' stroke-opacity='0.35' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M0 0H1000V1000H0Z M34 18 Q500 -4 966 18 Q990 20 992 50 Q1006 500 992 950 Q990 980 966 982 Q500 1004 34 982 Q10 980 8 950 Q-6 500 8 50 Q10 20 34 18Z' fill='%230c0c0e' fill-rule='evenodd'/%3E%3Cpath d='M34 18 Q500 -4 966 18 Q990 20 992 50 Q1006 500 992 950 Q990 980 966 982 Q500 1004 34 982 Q10 980 8 950 Q-6 500 8 50 Q10 20 34 18Z' fill='none' stroke='%234a4e59' stroke-width='3' stroke-opacity='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat,
+      radial-gradient(ellipse at 50% -20%, rgba(255, 255, 255, .12), transparent 55%),
+      radial-gradient(ellipse at center, transparent 62%, rgba(0, 0, 0, .35) 100%);
   }
 }
 
@@ -693,7 +692,7 @@ html:not(.reader) .icons button {
 
 .badges img {
   display: block;
-  width: 8em;
+  width: 13em;
   background-color: white;
 }
 
@@ -714,10 +713,21 @@ html:not(.reader) .icons button {
   color: white;
 }
 
-.resume-frame {
+.resume-page,
+.viewer-img {
   display: block;
   width: 100%;
-  height: 65vh;
-  border: none;
+  height: auto;
   background-color: white;
+}
+
+#viewer {
+  width: min(28em, 90vw);
+}
+
+/* Keeps icons and windows clear of the curved corners */
+@media (min-width: 601px) {
+  html:not(.reader) main {
+    padding: 2em 2.5em;
+  }
 }

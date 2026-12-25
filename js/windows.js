@@ -23,19 +23,22 @@ function closeWindow(win) {
   if (opener) opener.focus();
 }
 
+function openWindow(win, opener) {
+  lastOpeners.set(win, opener);
+
+  // Stagger new windows so they don't hide each other
+  if (!win.style.getPropertyValue('--offset')) {
+    win.style.setProperty('--offset', `${placed++ * 28}px`);
+  }
+
+  win.hidden = false;
+  bringToFront(win);
+  win.querySelector('.close-btn').focus({ preventScroll: true });
+}
+
 openers.forEach(button => {
   button.addEventListener('click', () => {
-    const win = document.getElementById(button.dataset.window);
-    lastOpeners.set(win, button);
-
-    // Stagger new windows so they don't hide each other
-    if (!win.style.getPropertyValue('--offset')) {
-      win.style.setProperty('--offset', `${placed++ * 28}px`);
-    }
-
-    win.hidden = false;
-    bringToFront(win);
-    win.querySelector('.close-btn').focus({ preventScroll: true });
+    openWindow(document.getElementById(button.dataset.window), button);
   });
 });
 
