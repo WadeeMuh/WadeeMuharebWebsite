@@ -731,3 +731,50 @@ html:not(.reader) .icons button {
     padding: 2em 2.5em;
   }
 }
+
+/* Fluid Viewport Scaling on Desktop */
+@media (min-width: 601px) {
+  /* Scales proportionally to screen height and width on any monitor */
+  html:not(.reader) {
+    font-size: clamp(14px, min(2.2vh, 1.35vw), 36px);
+  }
+
+  html:not(.reader) body,
+  html:not(.reader) .top-bar {
+    font-size: 1rem;
+  }
+
+  /* Scale bottom taskbar at the exact same percentage */
+  html:not(.reader) .top-bar {
+    min-height: 3em;
+    padding: 0.65em 4.5em;
+  }
+
+  html:not(.reader) .reader-btn {
+    font-size: 0.95rem;
+  }
+
+  /* Make the 6 icons fill the entire left column from top to bottom */
+  html:not(.reader) main {
+    padding: 1.5em 2.5em;
+  }
+
+  html:not(.reader) .icons {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-self: stretch;
+    height: 100%;
+    gap: 0.5em;
+  }
+
+  html:not(.reader) .icons button,
+  html:not(.reader) .icons a {
+    font-size: 0.95rem;
+    padding: 0.35em 0;
+  }
+
+  html:not(.reader) .icons i {
+    font-size: 2.6em;
+  }
+}
