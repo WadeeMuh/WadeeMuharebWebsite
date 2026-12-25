@@ -1,5 +1,8 @@
 body {
   background-color: rgb(90, 169, 245);
+  background-image: url("../assets/wallpaper/clouds.png");
+  background-position: center bottom;
+  background-attachment: fixed;
   font-family: sans-serif;
   color: white;
 }
@@ -60,4 +63,22 @@ main {
 
 .info-links a:hover {
   transform: scale(1.15);
+}
+
+/* Resume Button */
+
+.resume-btn {
+  display: inline-block;
+  margin-top: 1em;
+  padding: .6em 1em;
+  border: 0.15em solid white;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.resume-btn:hover {
+  background-color: white;
+  color: rgb(34, 41, 80);
 }
