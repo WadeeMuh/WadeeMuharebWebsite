@@ -26,5 +26,6 @@ document.querySelectorAll('.close-btn').forEach(button => {
 });
 
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') closeAndReturn();
+  const reading = document.documentElement.classList.contains('reader');
+  if (event.key === 'Escape' && !reading) closeAndReturn();
 });

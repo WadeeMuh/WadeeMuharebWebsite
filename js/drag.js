@@ -6,7 +6,7 @@ function makeDraggable(box, handle) {
 
   handle.addEventListener('pointerdown', event => {
     // Let links and buttons work normally
-    if (!desktop.matches || event.button !== 0 || event.target.closest('a, button')) return;
+    if (!desktop.matches || document.documentElement.classList.contains('reader') || event.button !== 0 || event.target.closest('a, button')) return;
     event.preventDefault();
 
     const rect = box.getBoundingClientRect();

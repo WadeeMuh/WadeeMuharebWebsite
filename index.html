@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Wadee' Muhareb</title>
-  <link rel="stylesheet" href="reset.css">
+  <link rel="stylesheet" href="css/reset.css">
   <link rel="stylesheet" href="css/os.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
@@ -12,7 +12,10 @@
   <div class="wrapper">
     <header class="top-bar">
       <span><i class="fa-brands fa-linux"></i> WadeeOS</span>
-      <time class="clock"></time>
+      <div class="top-bar-right">
+        <button class="reader-btn" aria-pressed="false"><i class="fa-solid fa-book-open"></i> Reader View</button>
+        <time class="clock"></time>
+      </div>
     </header>
 
     <main>
@@ -23,7 +26,7 @@
         <button data-window="homelab"><i class="fa-solid fa-server"></i> Homelab</button>
         <button data-window="terminal"><i class="fa-solid fa-terminal"></i> Terminal</button>
         <button data-window="camrps"><i class="fa-solid fa-gamepad"></i> CamRPS</button>
-        <a href="assets/resume.pdf" target="_blank"><i class="fa-solid fa-file-pdf"></i> Resume.pdf</a>
+        <a href="assets/Wadee_Resume.pdf" target="_blank"><i class="fa-solid fa-file-pdf"></i> Resume.pdf</a>
       </nav>
 
       <!-- Info Card -->
@@ -33,7 +36,7 @@
         <p>Class of 2030 | Incoming Engineering Education TA</p>
 
         <!-- Resume Button -->
-        <a class="resume-btn" href="assets/resume.pdf" download="Wadee_Resume.pdf">
+        <a class="resume-btn" href="assets/Wadee_Resume.pdf" download="Wadee_Resume.pdf">
           <i class="fa-solid fa-download"></i> Download Resume
         </a>
 
@@ -266,5 +269,6 @@
   <script src="js/drag.js"></script>
   <script src="js/terminal.js"></script>
   <script src="js/camrps.js"></script>
+  <script src="js/reader.js"></script>
 </body>
 </html>
