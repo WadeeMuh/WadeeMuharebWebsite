@@ -1,0 +1,63 @@
+body {
+  background-color: rgb(90, 169, 245);
+  font-family: sans-serif;
+  color: white;
+}
+
+.wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top Bar */
+
+.top-bar {
+  background-color: rgb(22, 27, 59);
+  border-bottom: 3px solid white;
+  padding: .6em 1em;
+  font-family: monospace;
+}
+
+/* Info Card */
+
+main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2em 1em;
+}
+
+.info-card {
+  background-color: rgb(34, 41, 80);
+  border: 0.15em solid white;
+  padding: 1.5em;
+  max-width: 30em;
+  line-height: 1.4;
+}
+
+.info-card h1 {
+  font-size: 2em;
+  margin-bottom: .5em;
+}
+
+.info-card p {
+  margin-bottom: .3em;
+}
+
+.info-links {
+  display: flex;
+  gap: 1em;
+  margin-top: 1em;
+  font-size: 1.5em;
+}
+
+.info-links a {
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.info-links a:hover {
+  transform: scale(1.15);
+}
