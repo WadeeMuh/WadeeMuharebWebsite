@@ -4,41 +4,302 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Wadee' Muhareb</title>
-  <link rel="icon" type="image/png" href="images/favicon.png">
-  <link rel="stylesheet" href="reset.css">
-  <link rel="stylesheet" href="main.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/os.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
   <div class="wrapper">
-    <header>
-      <!-- Home link -->
-      <h1><a href="./">WADEE'<br>MUHAREB</a></h1>
-      <nav>
-        <ul>
-          <!-- Nav Menu -->
-          <li class="nav-home"><a href="./">WADEE'<br>MUHAREB</a></li>
-          <li><a href="./skills">&#60;/skills&#62;</a></li>
-          <li><a href="./projects">&#60;/projects-and-experience&#62;</a></li>
-          <li><a href="./contact">&#60;/contact&#62;</a></li>
-        </ul>
-      </nav>
-      <!-- Hamburger Menu -->
-      <button class="hamburger" aria-label="Toggle menu">
-        <i class="fa-solid fa-bars"></i>
-      </button>
+    <header class="top-bar">
+      <span><i class="fa-brands fa-linux"></i> WadeeOS</span>
+      <div class="top-bar-right">
+        <button class="reader-btn" aria-pressed="false"><i class="fa-solid fa-book-open"></i> Reader View</button>
+        <time class="clock"></time>
+      </div>
     </header>
 
     <main>
-      <h2>WADEE'<br>MUHAREB</h2>
-      <p class="abt-me">
-        Computer Science student specialized in game development, web development, and machine learning.
-      </p>
+      <p class="phone-note">Visit on a computer for the full WadeeOS.</p>
 
+      <!-- Desktop Icons -->
+      <nav class="icons">
+        <button data-window="projects"><i class="fa-solid fa-folder"></i> Projects</button>
+        <button data-window="career"><i class="fa-solid fa-briefcase"></i> Career</button>
+        <button data-window="homelab"><i class="fa-solid fa-server"></i> Homelab</button>
+        <button data-window="terminal"><i class="fa-solid fa-terminal"></i> Terminal</button>
+        <button data-window="camrps"><i class="fa-solid fa-gamepad"></i> CamRPS</button>
+        <button data-window="resume"><i class="fa-solid fa-file-pdf"></i> Resume.pdf</button>
+      </nav>
+
+      <!-- Info Card -->
+      <section class="info-card">
+        <h1>Wadee' Muhareb</h1>
+        <p>Computer Science &amp; Cyber Operations @ University of Cincinnati</p>
+        <p>Class of 2030 | Incoming Engineering Education TA</p>
+
+        <!-- Resume Button -->
+        <a class="resume-btn" href="assets/Wadee_Resume.pdf" download="Wadee_Resume.pdf">
+          <i class="fa-solid fa-download"></i> Download Resume
+        </a>
+
+        <!-- Links -->
+        <div class="info-links">
+          <a target="_blank" href="https://github.com/WadeeMuh" aria-label="GitHub">
+            <i class="fa-brands fa-github"></i>
+          </a>
+          <a target="_blank" href="https://www.linkedin.com/in/wadeemu/" aria-label="LinkedIn">
+            <i class="fa-brands fa-linkedin"></i>
+          </a>
+          <a href="mailto:wadeemu@gmail.com" aria-label="Email">
+            <i class="fa-solid fa-envelope"></i>
+          </a>
+        </div>
+      </section>
+
+      <!-- Windows -->
+      <section class="window" id="projects" hidden>
+        <div class="window-bar">
+          <h2>Projects</h2>
+          <button class="close-btn" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters">
+          <button data-filter="all" class="active">All</button>
+          <button data-filter="systems">Systems</button>
+          <button data-filter="web">AI &amp; Web</button>
+          <button data-filter="games">Games</button>
+        </div>
+
+        <!-- Project Cards -->
+        <article class="card" data-category="systems">
+          <div class="card-inner">
+            <div class="card-front">
+              <h3><a target="_blank" href="https://github.com/WadeeMuh/linux-homelab">Linux Homelab</a></h3>
+              <p>Headless Ubuntu Server running Docker Compose services behind UFW and Tailscale.</p>
+              <button class="flip-btn"><i class="fa-solid fa-rotate"></i> Stack</button>
+            </div>
+            <div class="card-back" inert>
+              <h3>Linux Homelab</h3>
+              <p>Ubuntu Server, Docker Compose, Tailscale, UFW, SSH, systemd</p>
+              <button class="flip-btn"><i class="fa-solid fa-rotate"></i> Back</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-category="web">
+          <div class="card-inner">
+            <div class="card-front">
+              <h3><a target="_blank" href="https://github.com/WadeeMuh/Cognia">Cognia</a></h3>
+              <p>Study RPG that turns class notes into quiz battles using a local Ollama model.</p>
+              <button class="flip-btn"><i class="fa-solid fa-rotate"></i> Stack</button>
+            </div>
+            <div class="card-back" inert>
+              <h3>Cognia</h3>
+              <p>Python, JavaScript, HTML, CSS, Ollama</p>
+              <button class="flip-btn"><i class="fa-solid fa-rotate"></i> Back</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-category="web">
+          <div class="card-inner">
+            <div class="card-front">
+              <h3><a target="_blank" href="https://github.com/WadeeMuh/CamRPS">CamRPS</a></h3>
+              <p>Webcam rock-paper-scissors running in the browser with TensorFlow.js.</p>
+              <button class="flip-btn"><i class="fa-solid fa-rotate"></i> Stack</button>
+            </div>
+            <div class="card-back" inert>
+              <h3>CamRPS</h3>
+              <p>JavaScript, TensorFlow.js, HTML, CSS</p>
+              <button class="flip-btn"><i class="fa-solid fa-rotate"></i> Back</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-category="web">
+          <div class="card-inner">
+            <div class="card-front">
+              <h3>Wall St. Scout</h3>
+              <p>I built the frontend and Plotly charts for this stock dashboard.</p>
+              <button class="flip-btn"><i class="fa-solid fa-rotate"></i> Stack</button>
+            </div>
+            <div class="card-back" inert>
+              <h3>Wall St. Scout</h3>
+              <p>Python, Streamlit, CSS, Plotly</p>
+              <button class="flip-btn"><i class="fa-solid fa-rotate"></i> Back</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-category="web">
+          <div class="card-inner">
+            <div class="card-front">
+              <h3><a target="_blank" href="https://github.com/WadeeMuh/SafePace-Healing-Hub">SafePace Healing Hub</a></h3>
+              <p>Therapy website for children in Palestine and Sudan, built with a team.</p>
+              <button class="flip-btn"><i class="fa-solid fa-rotate"></i> Stack</button>
+            </div>
+            <div class="card-back" inert>
+              <h3>SafePace Healing Hub</h3>
+              <p>HTML, CSS</p>
+              <button class="flip-btn"><i class="fa-solid fa-rotate"></i> Back</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-category="games">
+          <div class="card-inner">
+            <div class="card-front">
+              <h3><a target="_blank" href="https://github.com/WadeeMuh/DiscountsAndDragons">Discounts &amp; Dragons</a></h3>
+              <p>2D Godot game made for the SkillsUSA Ohio 2025 competition.</p>
+              <button class="flip-btn"><i class="fa-solid fa-rotate"></i> Stack</button>
+            </div>
+            <div class="card-back" inert>
+              <h3>Discounts &amp; Dragons</h3>
+              <p>Godot, GDScript</p>
+              <button class="flip-btn"><i class="fa-solid fa-rotate"></i> Back</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-category="games">
+          <div class="card-inner">
+            <div class="card-front">
+              <h3><a target="_blank" href="https://github.com/WadeeMuh/Psybot">Psybot</a></h3>
+              <p>Made for the BYOG 2025 game jam.</p>
+              <button class="flip-btn"><i class="fa-solid fa-rotate"></i> Stack</button>
+            </div>
+            <div class="card-back" inert>
+              <h3>Psybot</h3>
+              <p>Godot, GDScript</p>
+              <button class="flip-btn"><i class="fa-solid fa-rotate"></i> Back</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-category="games">
+          <div class="card-inner">
+            <div class="card-front">
+              <h3><a target="_blank" href="https://github.com/WadeeMuh/AcrossTime">Across Time</a></h3>
+              <p>Made for Beginner's Jam Summer 2025.</p>
+              <button class="flip-btn"><i class="fa-solid fa-rotate"></i> Stack</button>
+            </div>
+            <div class="card-back" inert>
+              <h3>Across Time</h3>
+              <p>Godot, GDScript</p>
+              <button class="flip-btn"><i class="fa-solid fa-rotate"></i> Back</button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="window" id="career" hidden>
+        <div class="window-bar">
+          <h2>Career</h2>
+          <button class="close-btn" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="window-body">
+          <h3>Work</h3>
+          <h4>Engineering Education TA, University of Cincinnati</h4>
+          <span class="date">Starting Jan 2027</span>
+          <p>Will support first-year students in Python, MATLAB, LabVIEW and circuit labs.</p>
+          <h4>Student Life and Success Assistant, UC Blue Ash</h4>
+          <span class="date">May 2026 – Aug 2026</span>
+          <p>Helped students with academic tools, campus resources, orientation and placement testing.</p>
+          <h4>Salesperson, Metro by T-Mobile</h4>
+          <span class="date">Jun 2024 – Mar 2025</span>
+          <p>Advised customers on devices and plans, handled activations and troubleshooting.</p>
+          <h4>IT Help Desk Intern, Butler Tech</h4>
+          <span class="date">Sep 2023 – May 2024</span>
+          <p>Fixed hardware, software and network issues for staff and students.</p>
+
+          <h3>Certificates</h3>
+          <h4>Data Analytics Track, Global Career Accelerator</h4>
+          <span class="date">Aug 2026 – Dec 2026</span>
+          <p>Wrote SQL queries on a multi-table Intel dataset and built Python visualizations for a Grammy Awards case study.</p>
+          <div class="badges">
+            <a class="badge" target="_blank" href="assets/certs/querying-data.png"><img src="assets/certs/querying-data.png" alt="Querying Data badge, SQL with Intel"></a>
+            <a class="badge" target="_blank" href="assets/certs/python-data.png"><img src="assets/certs/python-data.png" alt="Python &amp; Data badge, with the Grammy Awards"></a>
+          </div>
+
+          <h3>Leadership</h3>
+          <h4>Secretary, Arab Student Association</h4>
+          <span class="date">May 2026 – Present</span>
+          <p>Coordinate event venues, meeting agendas and board minutes.</p>
+          <h4>Outreach Coordinator, North African Student Association</h4>
+          <span class="date">May 2026 – Present</span>
+          <p>Handle partner organization communications and social media outreach.</p>
+        </div>
+      </section>
+
+      <section class="window" id="homelab" hidden>
+        <div class="window-bar">
+          <h2>Homelab</h2>
+          <button class="close-btn" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="window-body">
+          <p>A headless Ubuntu Server I manage over SSH, with no ports open to the public.</p>
+          <ul>
+            <li><strong>Docker Compose</strong>: Runs the services</li>
+            <li><strong>Dockge</strong>: Manages the Compose stacks</li>
+            <li><strong>Uptime Kuma</strong>: Monitors the services</li>
+            <li><strong>Syncthing</strong>: Syncs files</li>
+            <li><strong>Minecraft</strong>: Game server</li>
+            <li><strong>Tailscale</strong>: Private remote access</li>
+            <li><strong>UFW</strong>: Firewall</li>
+            <li><strong>systemd</strong>: Scheduled backups</li>
+          </ul>
+          <p><a target="_blank" href="https://github.com/WadeeMuh/linux-homelab"><i class="fa-brands fa-github"></i> View the repo</a></p>
+        </div>
+      </section>
+
+      <section class="window" id="terminal" hidden>
+        <div class="window-bar">
+          <h2>Terminal</h2>
+          <button class="close-btn" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="term-body">
+          <div class="term-output" aria-live="polite">Type "help" to see the commands.</div>
+          <label class="term-line">
+            <span>visitor@wadee-os:~$</span>
+            <input class="term-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
+          </label>
+        </div>
+      </section>
+
+      <section class="window" id="camrps" hidden>
+        <div class="window-bar">
+          <h2>CamRPS</h2>
+          <button class="close-btn" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="game-start">
+          <p>Rock, paper, scissors using your webcam. The camera stays off until you press Start.</p>
+          <button class="start-btn"><i class="fa-solid fa-video"></i> Start Camera</button>
+        </div>
+        <p class="game-phone">CamRPS only works on a desktop for now.</p>
+        <iframe class="game-frame" title="CamRPS game" allow="camera" hidden></iframe>
+      </section>
+
+      <section class="window" id="resume" hidden>
+        <div class="window-bar">
+          <h2>Resume.pdf</h2>
+          <button class="close-btn" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="resume-actions">
+          <a href="assets/Wadee_Resume.pdf" download><i class="fa-solid fa-download"></i> Download</a>
+        </div>
+        <img class="resume-page" src="assets/resume.png" alt="Resume of Wadee' Muhareb">
+      </section>
+
+      <section class="window" id="viewer" hidden>
+        <div class="window-bar">
+          <h2>Image Viewer</h2>
+          <button class="close-btn" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <img class="viewer-img" alt="">
+      </section>
     </main>
-
   </div>
-  <script src="script.js"></script>
-
+  <script src="js/clock.js"></script>
+  <script src="js/windows.js"></script>
+  <script src="js/projects.js"></script>
+  <script src="js/drag.js"></script>
+  <script src="js/terminal.js"></script>
+  <script src="js/camrps.js"></script>
+  <script src="js/reader.js"></script>
+  <script src="js/viewer.js"></script>
 </body>
 </html>

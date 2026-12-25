@@ -1,0 +1,733 @@
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background-color: rgb(90, 169, 245);
+  background-image: url("../assets/wallpaper/clouds.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  image-rendering: pixelated;
+  background-attachment: fixed;
+  font-family: sans-serif;
+  color: white;
+}
+
+.wrapper {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top Bar */
+
+.top-bar {
+  background-color: rgb(22, 27, 59);
+  border-bottom: 3px solid white;
+  padding: .6em 1em;
+  font-family: monospace;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Info Card */
+
+main {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2em 1em;
+}
+
+.info-card {
+  background-color: rgb(34, 41, 80);
+  border: 0.15em solid white;
+  padding: 1.5em;
+  max-width: 30em;
+  line-height: 1.4;
+}
+
+.info-card h1 {
+  font-size: 2em;
+  margin-bottom: .5em;
+}
+
+.info-card p {
+  margin-bottom: .3em;
+}
+
+.info-links {
+  display: flex;
+  gap: 1em;
+  margin-top: 1em;
+  font-size: 1.5em;
+}
+
+.info-links a {
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.info-links a:hover {
+  transform: scale(1.15);
+}
+
+/* Resume Button */
+
+.resume-btn {
+  display: inline-block;
+  margin-top: 1em;
+  padding: .6em 1em;
+  border: 0.15em solid white;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.resume-btn:hover {
+  background-color: white;
+  color: rgb(34, 41, 80);
+}
+
+/* Desktop Icons */
+
+main {
+  flex-wrap: wrap;
+  gap: 2em;
+}
+
+.icons {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
+}
+
+.icons button,
+.icons a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .4em;
+  background: none;
+  border: none;
+  color: white;
+  font-family: monospace;
+  font-size: 1em;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.icons i {
+  font-size: 2.5em;
+}
+
+/* Windows */
+
+.window {
+  background-color: rgb(34, 41, 80);
+  border: 0.15em solid white;
+  width: 30em;
+  max-width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  z-index: 10;
+}
+
+.window-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: rgb(22, 27, 59);
+  padding: .5em 1em;
+}
+
+.window > p {
+  padding: 1em;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.2em;
+  cursor: pointer;
+}
+
+/* Project Cards */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5em;
+  padding: 1em;
+}
+
+.filters button {
+  background: none;
+  border: 0.15em solid white;
+  color: white;
+  padding: .3em .8em;
+  cursor: pointer;
+}
+
+.filters .active {
+  background-color: white;
+  color: rgb(34, 41, 80);
+}
+
+.card {
+  margin: 0 1em 1em;
+  perspective: 60em;
+  line-height: 1.4;
+}
+
+/* Both sides share one grid cell so the card fits the taller one */
+.card-inner {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.5s ease;
+}
+
+.card-front,
+.card-back {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border: 0.15em solid white;
+  padding: 1em;
+  backface-visibility: hidden;
+}
+
+.card-back {
+  transform: rotateY(180deg);
+}
+
+.card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card a {
+  color: white;
+}
+
+.card p {
+  margin: .5em 0 1em;
+}
+
+.flip-btn {
+  margin-top: auto;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-inner {
+    transition: none;
+  }
+}
+
+/* Career & Homelab */
+
+.window-body {
+  padding: 1em;
+  line-height: 1.4;
+}
+
+.window-body h3 {
+  font-size: 1.2em;
+  margin-bottom: .5em;
+}
+
+.window-body h4 {
+  margin-top: 1em;
+}
+
+.window-body .date {
+  font-family: monospace;
+  color: rgb(190, 200, 230);
+}
+
+.window-body p {
+  margin: .3em 0 1em;
+}
+
+.window-body ul {
+  padding-left: 1.2em;
+  margin-bottom: 1em;
+}
+
+.window-body a {
+  color: white;
+}
+
+/* Terminal */
+
+.term-body {
+  background-color: black;
+  padding: 1em;
+  min-height: 18em;
+  font-family: monospace;
+  line-height: 1.5;
+}
+
+.term-output {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.term-line {
+  display: flex;
+  gap: .6em;
+}
+
+.term-input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: none;
+  color: white;
+  font: inherit;
+}
+
+/* CamRPS */
+
+#camrps {
+  width: min(55em, 90vw, 110vh);
+}
+
+.game-start {
+  padding: 2em 1em;
+  text-align: center;
+}
+
+.start-btn {
+  background: none;
+  border: 0.15em solid white;
+  color: white;
+  padding: .6em 1em;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.game-frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border: none;
+}
+
+/* The display rule above would otherwise override hidden */
+.game-frame[hidden] {
+  display: none;
+}
+
+#camrps .game-phone {
+  display: none;
+}
+
+/* Dragging */
+
+@media (min-width: 601px) {
+  .info-card,
+  .window-bar {
+    cursor: move;
+    touch-action: none;
+  }
+
+  .info-card {
+    position: relative;
+  }
+
+  .window {
+    position: absolute;
+    top: 2em;
+    right: 2em;
+    max-height: calc(100% - 4em);
+  }
+}
+
+/* Phones */
+
+@media (max-width: 600px) {
+  .game-start,
+  .game-frame {
+    display: none;
+  }
+
+  #camrps {
+    width: 100%;
+  }
+
+  #camrps .game-phone {
+    display: block;
+  }
+
+  main {
+    overflow-y: auto;
+  }
+
+  .icons {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .window {
+    position: fixed;
+    inset: 0;
+    max-height: none;
+    translate: none !important;
+  }
+}
+
+/* Reader View */
+
+.top-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+
+.reader-btn {
+  background: none;
+  border: 0.1em solid white;
+  color: white;
+  font-family: monospace;
+  padding: .2em .6em;
+  cursor: pointer;
+}
+
+.reader-btn[aria-pressed="true"] {
+  background-color: white;
+  color: rgb(22, 27, 59);
+}
+
+html.reader,
+.reader body {
+  height: auto;
+  overflow: visible;
+}
+
+.reader .wrapper {
+  height: auto;
+  min-height: 100vh;
+}
+
+.reader main {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  align-items: center;
+  overflow: visible;
+}
+
+.reader .icons,
+.reader .close-btn {
+  display: none;
+}
+
+.reader .info-card,
+.reader .window {
+  width: 100%;
+  max-width: 45em;
+  translate: none !important;
+  cursor: auto;
+}
+
+.reader .window {
+  position: static;
+  max-height: none;
+  overflow: visible;
+}
+
+.reader .window-bar {
+  position: static;
+  cursor: auto;
+  touch-action: auto;
+}
+
+.reader .info-card {
+  touch-action: auto;
+}
+
+/* Desktop Layout */
+
+@media (min-width: 601px) {
+  html:not(.reader) .top-bar {
+    order: 1;
+    border-bottom: none;
+    border-top: 3px solid white;
+  }
+
+  html:not(.reader) main {
+    justify-content: flex-start;
+    align-content: flex-start;
+    padding: 1.5em;
+  }
+
+  .icons {
+    flex-wrap: wrap;
+    align-content: flex-start;
+    align-self: stretch;
+    gap: 1em;
+  }
+
+  .icons button,
+  .icons a {
+    width: 6em;
+    padding: .5em 0;
+    border: 1px solid transparent;
+    text-shadow: 1px 1px 2px rgb(22, 27, 59);
+  }
+
+  .icons button:hover,
+  .icons a:hover {
+    background-color: rgba(22, 27, 59, .35);
+    border-color: white;
+  }
+
+  .window,
+  .info-card {
+    box-shadow: 6px 6px 0 rgba(22, 27, 59, .45);
+  }
+}
+
+/* Icon Colors */
+
+/* Dark outline so each icon stands out on white clouds and blue sky */
+.icons i {
+  filter:
+    drop-shadow(1px 0 0 rgb(22, 27, 59))
+    drop-shadow(-1px 0 0 rgb(22, 27, 59))
+    drop-shadow(0 1px 0 rgb(22, 27, 59))
+    drop-shadow(0 -1px 0 rgb(22, 27, 59));
+}
+
+.icons .fa-folder { color: rgb(255, 205, 70); }
+.icons .fa-briefcase { color: rgb(176, 112, 62); }
+.icons .fa-server { color: rgb(150, 165, 190); }
+.icons .fa-terminal { color: rgb(74, 222, 128); }
+.icons .fa-gamepad { color: rgb(167, 112, 239); }
+.icons .fa-file-pdf { color: rgb(229, 57, 53); }
+
+/* Labels get the same outline so they stay readable */
+.icons button,
+.icons a {
+  text-shadow:
+    1px 1px 0 rgb(22, 27, 59),
+    -1px 1px 0 rgb(22, 27, 59),
+    1px -1px 0 rgb(22, 27, 59),
+    -1px -1px 0 rgb(22, 27, 59);
+}
+
+/* CRT Screen */
+
+html:not(.reader) body,
+html:not(.reader) button {
+  font-family: monospace;
+}
+
+@media (min-width: 601px) {
+  html:not(.reader) .wrapper {
+    box-sizing: border-box;
+    padding: 12px;
+  }
+
+  /* Extra room so the rounded corners don't cover the taskbar */
+  html:not(.reader) .top-bar {
+    padding: .6em 4.5em;
+  }
+
+  /* Scanlines */
+  html:not(.reader) body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 2px,
+      rgba(0, 0, 0, .09) 2px,
+      rgba(0, 0, 0, .09) 4px
+    );
+  }
+
+  /* Curved glass and bezel */
+  /* The SVG stretches to the window, so every edge bows like a tube screen */
+  html:not(.reader) body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 1001;
+    pointer-events: none;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cpath d='M34 18 Q500 -4 966 18 Q990 20 992 50 Q1006 500 992 950 Q990 980 966 982 Q500 1004 34 982 Q10 980 8 950 Q-6 500 8 50 Q10 20 34 18Z' fill='none' stroke='%23000' stroke-width='60' stroke-opacity='0.12' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M34 18 Q500 -4 966 18 Q990 20 992 50 Q1006 500 992 950 Q990 980 966 982 Q500 1004 34 982 Q10 980 8 950 Q-6 500 8 50 Q10 20 34 18Z' fill='none' stroke='%23000' stroke-width='30' stroke-opacity='0.2' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M34 18 Q500 -4 966 18 Q990 20 992 50 Q1006 500 992 950 Q990 980 966 982 Q500 1004 34 982 Q10 980 8 950 Q-6 500 8 50 Q10 20 34 18Z' fill='none' stroke='%23000' stroke-width='12' stroke-opacity='0.35' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M0 0H1000V1000H0Z M34 18 Q500 -4 966 18 Q990 20 992 50 Q1006 500 992 950 Q990 980 966 982 Q500 1004 34 982 Q10 980 8 950 Q-6 500 8 50 Q10 20 34 18Z' fill='%230c0c0e' fill-rule='evenodd'/%3E%3Cpath d='M34 18 Q500 -4 966 18 Q990 20 992 50 Q1006 500 992 950 Q990 980 966 982 Q500 1004 34 982 Q10 980 8 950 Q-6 500 8 50 Q10 20 34 18Z' fill='none' stroke='%234a4e59' stroke-width='3' stroke-opacity='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat,
+      radial-gradient(ellipse at 50% -20%, rgba(255, 255, 255, .12), transparent 55%),
+      radial-gradient(ellipse at center, transparent 62%, rgba(0, 0, 0, .35) 100%);
+  }
+}
+
+/* Stacked Windows */
+
+@media (min-width: 601px) {
+  html:not(.reader) .window {
+    top: calc(2em + var(--offset, 0px));
+    right: calc(2em + var(--offset, 0px));
+    max-height: calc(100% - 4em - var(--offset, 0px));
+  }
+}
+
+/* Text & Taskbar Sizes */
+
+/* Monospace defaults to 13px in most browsers, so set it directly */
+body {
+  font-size: 16px;
+}
+
+button,
+input {
+  font-size: 1rem;
+}
+
+.icons button,
+.icons a,
+html:not(.reader) .icons button {
+  font-size: 15px;
+}
+
+.icons i {
+  font-size: 2.8em;
+}
+
+.top-bar {
+  font-size: 16px;
+}
+
+@media (min-width: 601px) {
+  html:not(.reader) .top-bar {
+    display: flex;
+    box-sizing: border-box;
+    min-height: 48px;
+  }
+}
+
+.reader-btn {
+  font-size: 15px;
+  padding: .35em .8em;
+}
+
+/* Reader View Background */
+
+/* A fixed layer keeps the clouds from stretching down a long page */
+.reader body {
+  background-image: none;
+}
+
+.reader body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("../assets/wallpaper/clouds.png") center / cover no-repeat;
+  image-rendering: pixelated;
+}
+
+/* Phone Reader View */
+
+.phone-note {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .reader body,
+  .reader button {
+    font-family: monospace;
+  }
+
+  .phone-note {
+    display: block;
+    text-shadow: 1px 1px 2px rgb(22, 27, 59);
+  }
+
+  .reader-btn {
+    display: none;
+  }
+}
+
+
+/* Keeps padding and borders inside the width */
+.reader .info-card,
+.reader .window {
+  box-sizing: border-box;
+}
+
+/* Badges */
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1em;
+  margin-bottom: 1em;
+}
+
+.badges img {
+  display: block;
+  width: 13em;
+  background-color: white;
+}
+
+/* Resume Window */
+
+#resume {
+  width: min(50em, 90vw);
+}
+
+.resume-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5em;
+  padding: .8em 1em;
+}
+
+.resume-actions a {
+  color: white;
+}
+
+.resume-page,
+.viewer-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background-color: white;
+}
+
+#viewer {
+  width: min(28em, 90vw);
+}
+
+/* Keeps icons and windows clear of the curved corners */
+@media (min-width: 601px) {
+  html:not(.reader) main {
+    padding: 2em 2.5em;
+  }
+}
