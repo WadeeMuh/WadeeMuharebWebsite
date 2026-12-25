@@ -272,6 +272,71 @@ main {
   color: white;
 }
 
+/* Terminal */
+
+.term-body {
+  background-color: black;
+  padding: 1em;
+  min-height: 18em;
+  font-family: monospace;
+  line-height: 1.5;
+}
+
+.term-output {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.term-line {
+  display: flex;
+  gap: .6em;
+}
+
+.term-input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: none;
+  color: white;
+  font: inherit;
+}
+
+/* CamRPS */
+
+#camrps {
+  width: min(55em, 90vw, 110vh);
+}
+
+.game-start {
+  padding: 2em 1em;
+  text-align: center;
+}
+
+.start-btn {
+  background: none;
+  border: 0.15em solid white;
+  color: white;
+  padding: .6em 1em;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.game-frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border: none;
+}
+
+/* The display rule above would otherwise override hidden */
+.game-frame[hidden] {
+  display: none;
+}
+
+#camrps .game-phone {
+  display: none;
+}
+
 /* Dragging */
 
 @media (min-width: 601px) {
@@ -296,6 +361,19 @@ main {
 /* Phones */
 
 @media (max-width: 600px) {
+  .game-start,
+  .game-frame {
+    display: none;
+  }
+
+  #camrps {
+    width: 100%;
+  }
+
+  #camrps .game-phone {
+    display: block;
+  }
+
   main {
     overflow-y: auto;
   }

@@ -21,6 +21,8 @@
         <button data-window="projects"><i class="fa-solid fa-folder"></i> Projects</button>
         <button data-window="career"><i class="fa-solid fa-briefcase"></i> Career</button>
         <button data-window="homelab"><i class="fa-solid fa-server"></i> Homelab</button>
+        <button data-window="terminal"><i class="fa-solid fa-terminal"></i> Terminal</button>
+        <button data-window="camrps"><i class="fa-solid fa-gamepad"></i> CamRPS</button>
         <a href="assets/resume.pdf" target="_blank"><i class="fa-solid fa-file-pdf"></i> Resume.pdf</a>
       </nav>
 
@@ -229,11 +231,40 @@
           <p><a target="_blank" href="https://github.com/WadeeMuh/linux-homelab"><i class="fa-brands fa-github"></i> View the repo</a></p>
         </div>
       </section>
+
+      <section class="window" id="terminal" hidden>
+        <div class="window-bar">
+          <h2>Terminal</h2>
+          <button class="close-btn" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="term-body">
+          <div class="term-output" aria-live="polite">Type "help" to see the commands.</div>
+          <label class="term-line">
+            <span>visitor@wadee-os:~$</span>
+            <input class="term-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
+          </label>
+        </div>
+      </section>
+
+      <section class="window" id="camrps" hidden>
+        <div class="window-bar">
+          <h2>CamRPS</h2>
+          <button class="close-btn" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="game-start">
+          <p>Rock, paper, scissors using your webcam. The camera stays off until you press Start.</p>
+          <button class="start-btn"><i class="fa-solid fa-video"></i> Start Camera</button>
+        </div>
+        <p class="game-phone">CamRPS only works on a desktop for now.</p>
+        <iframe class="game-frame" title="CamRPS game" allow="camera" hidden></iframe>
+      </section>
     </main>
   </div>
   <script src="js/clock.js"></script>
   <script src="js/windows.js"></script>
   <script src="js/projects.js"></script>
   <script src="js/drag.js"></script>
+  <script src="js/terminal.js"></script>
+  <script src="js/camrps.js"></script>
 </body>
 </html>
