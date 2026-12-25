@@ -20,6 +20,9 @@ body {
   border-bottom: 3px solid white;
   padding: .6em 1em;
   font-family: monospace;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 /* Info Card */
