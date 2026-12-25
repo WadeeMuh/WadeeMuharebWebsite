@@ -1,5 +1,4 @@
 const desktop = window.matchMedia('(min-width: 601px)');
-let topLayer = 1;
 
 function makeDraggable(box, handle) {
   let x = 0;
@@ -17,7 +16,6 @@ function makeDraggable(box, handle) {
     const originX = x;
     const originY = y;
 
-    box.style.zIndex = ++topLayer;
     handle.setPointerCapture(event.pointerId);
 
     function move(e) {

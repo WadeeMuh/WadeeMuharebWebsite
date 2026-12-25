@@ -1,3 +1,9 @@
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
 body {
   background-color: rgb(90, 169, 245);
   background-image: url("../assets/wallpaper/clouds.png");
@@ -9,7 +15,8 @@ body {
 }
 
 .wrapper {
-  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
 }
@@ -30,6 +37,9 @@ body {
 
 main {
   flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
   display: flex;
   justify-content: center;
   align-items: flex-start;
@@ -128,6 +138,8 @@ main {
   max-width: 100%;
   max-height: 80vh;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  z-index: 10;
 }
 
 .window-bar {
@@ -226,6 +238,40 @@ main {
   }
 }
 
+/* Career & Homelab */
+
+.window-body {
+  padding: 1em;
+  line-height: 1.4;
+}
+
+.window-body h3 {
+  font-size: 1.2em;
+  margin-bottom: .5em;
+}
+
+.window-body h4 {
+  margin-top: 1em;
+}
+
+.window-body .date {
+  font-family: monospace;
+  color: rgb(190, 200, 230);
+}
+
+.window-body p {
+  margin: .3em 0 1em;
+}
+
+.window-body ul {
+  padding-left: 1.2em;
+  margin-bottom: 1em;
+}
+
+.window-body a {
+  color: white;
+}
+
 /* Dragging */
 
 @media (min-width: 601px) {
@@ -235,15 +281,25 @@ main {
     touch-action: none;
   }
 
-  .info-card,
-  .window {
+  .info-card {
     position: relative;
+  }
+
+  .window {
+    position: absolute;
+    top: 2em;
+    right: 2em;
+    max-height: calc(100% - 4em);
   }
 }
 
 /* Phones */
 
 @media (max-width: 600px) {
+  main {
+    overflow-y: auto;
+  }
+
   .icons {
     flex-direction: row;
     flex-wrap: wrap;
