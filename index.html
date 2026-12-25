@@ -16,6 +16,13 @@
     </header>
 
     <main>
+      <!-- Desktop Icons -->
+      <nav class="icons">
+        <button data-window="projects"><i class="fa-solid fa-folder"></i> Projects</button>
+        <button data-window="career"><i class="fa-solid fa-briefcase"></i> Career</button>
+        <button data-window="homelab"><i class="fa-solid fa-server"></i> Homelab</button>
+        <a href="assets/resume.pdf" target="_blank"><i class="fa-solid fa-file-pdf"></i> Resume.pdf</a>
+      </nav>
       <!-- Info Card -->
       <section class="info-card">
         <h1>Wadee' Muhareb</h1>
@@ -40,8 +47,33 @@
           </a>
         </div>
       </section>
+            <!-- Windows -->
+      <section class="window" id="projects" hidden>
+        <div class="window-bar">
+          <h2>Projects</h2>
+          <button class="close-btn" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <p>Coming soon.</p>
+      </section>
+
+      <section class="window" id="career" hidden>
+        <div class="window-bar">
+          <h2>Career</h2>
+          <button class="close-btn" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <p>Coming soon.</p>
+      </section>
+
+      <section class="window" id="homelab" hidden>
+        <div class="window-bar">
+          <h2>Homelab</h2>
+          <button class="close-btn" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <p>Coming soon.</p>
+      </section>
     </main>
   </div>
   <script src="js/clock.js"></script>
+  <script src="js/windows.js"></script>
 </body>
 </html>
