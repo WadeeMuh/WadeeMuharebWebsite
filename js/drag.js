@@ -10,7 +10,7 @@ function makeDraggable(box, handle) {
     event.preventDefault();
 
     const rect = box.getBoundingClientRect();
-    const topBar = document.querySelector('.top-bar').offsetHeight;
+    const taskbar = document.querySelector('.top-bar').offsetHeight;
     const startX = event.clientX;
     const startY = event.clientY;
     const originX = x;
@@ -19,9 +19,9 @@ function makeDraggable(box, handle) {
     handle.setPointerCapture(event.pointerId);
 
     function move(e) {
-      // Keep the box on screen and below the top bar
+      // Keep the box on screen and above the taskbar
       const dx = Math.max(-rect.left, Math.min(e.clientX - startX, window.innerWidth - rect.right));
-      const dy = Math.max(topBar - rect.top, Math.min(e.clientY - startY, window.innerHeight - 50 - rect.top));
+      const dy = Math.max(-rect.top, Math.min(e.clientY - startY, window.innerHeight - taskbar - 40 - rect.top));
 
       x = originX + dx;
       y = originY + dy;
