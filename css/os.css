@@ -803,3 +803,49 @@ html:not(.reader) .icons button {
     font-size: 2.6em;
   }
 }
+
+/* Boot Screen */
+
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  padding: 3em;
+  background-color: black;
+  color: white;
+  font-family: monospace;
+  line-height: 1.8;
+  /* Hides itself even if the script fails */
+  animation: boot-out .2s ease 1s forwards;
+}
+
+.boot p {
+  opacity: 0;
+  animation: boot-line .1s forwards;
+}
+
+.boot p:nth-child(2) {
+  animation-delay: .3s;
+}
+
+.boot p:nth-child(3) {
+  animation-delay: .6s;
+}
+
+.boot span {
+  color: rgb(74, 222, 128);
+}
+
+@keyframes boot-line {
+  to { opacity: 1; }
+}
+
+@keyframes boot-out {
+  to { opacity: 0; visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot {
+    display: none;
+  }
+}
