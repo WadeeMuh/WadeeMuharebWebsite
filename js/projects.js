@@ -1,30 +1,33 @@
-const filterButtons = document.querySelectorAll('[data-filter]');
-const cards = document.querySelectorAll('.card');
+const filterButtons = document.querySelectorAll(".filters button");
+const cards = document.querySelectorAll("#projects .card");
 
-filterButtons.forEach(button => {
-  button.addEventListener('click', () => {
-    const filter = button.dataset.filter;
+filterButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    filterButtons.forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    const category = btn.dataset.filter;
 
-    filterButtons.forEach(b => b.classList.toggle('active', b === button));
-    cards.forEach(card => {
-      card.hidden = filter !== 'all' && card.dataset.category !== filter;
+    cards.forEach((card) => {
+      card.hidden = category !== "all" && card.dataset.category !== category;
     });
   });
 });
 
-// Card flip
-cards.forEach(card => {
-  const front = card.querySelector('.card-front');
-  const back = card.querySelector('.card-back');
-
-  card.querySelectorAll('.flip-btn').forEach(button => {
-    button.addEventListener('click', () => {
-      const flipped = card.classList.toggle('flipped');
-      front.inert = flipped;
-      back.inert = !flipped;
-
-      const side = flipped ? back : front;
-      side.querySelector('.flip-btn').focus({ preventScroll: true });
-    });
+document.querySelectorAll("#projects .flip-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const card = btn.closest(".card");
+    const flipped = card.classList.toggle("flipped");
+    card.querySelector(".card-front").inert = flipped;
+    card.querySelector(".card-back").inert = !flipped;
   });
+});
+
+const ghBase = ["https:", "", "github.com", "WadeeMuh"].join("/");
+
+document.querySelectorAll("[data-repo]").forEach((link) => {
+  link.href = ghBase + "/" + link.dataset.repo;
+});
+
+document.querySelectorAll("[data-site]").forEach((link) => {
+  link.href = ["https:", "", link.dataset.site].join("/");
 });

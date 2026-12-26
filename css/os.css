@@ -237,6 +237,31 @@ main {
   cursor: pointer;
 }
 
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1em;
+  width: 100%;
+  margin-top: auto;
+}
+
+.card-actions a {
+  text-decoration: none;
+  font-size: 0.9em;
+}
+
+.card-actions a:hover,
+.flip-btn:hover {
+  text-decoration: underline;
+}
+
+.card-actions .flip-btn {
+  margin-top: 0;
+  margin-left: auto;
+}
+
+
 @media (prefers-reduced-motion: reduce) {
   .card-inner {
     transition: none;
